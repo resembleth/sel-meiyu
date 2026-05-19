@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SEL美术课堂 | 五大核心能力图文卡片</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f2efe7;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.5;
+            color: #2a2b2e;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-family: 'Quicksand', 'Inter', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #3B6F6B, #E9A56D);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.3px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #5b5b5f;
+            max-width: 600px;
+            margin: 0.5rem auto 0;
+            border-top: 2px solid #e0cfb2;
+            display: inline-block;
+            padding-top: 0.8rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid #f0e4d0;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 35px -14px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            padding: 1.5rem 1.8rem 1rem;
+            border-bottom: 4px solid;
+        }
+
+        .card-header .tag {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: #f2eee9;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-header h2 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .card-header h2 span {
+            font-size: 2rem;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #6c6a6a;
+            margin-top: 0.4rem;
+            font-weight: 500;
+        }
+
+        .card-content {
+            padding: 1.5rem 1.8rem 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.3rem;
+        }
+
+        .card-section {
+            border-left: 3px solid #e4d5c0;
+            padding-left: 1rem;
+        }
+
+        .card-section-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: #a57c4c;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-section-content {
+            font-size: 0.95rem;
+            color: #2d3e3b;
+            line-height: 1.5;
+        }
+
+        .highlight-box {
+            background: #fef7e9;
+            border-radius: 1rem;
+            padding: 0.9rem 1rem;
+            margin: 0.5rem 0;
+            border-left: 4px solid #e9a56d;
+            font-size: 0.9rem;
+        }
+
+        .dialog-bubble {
+            background: #f0f4f0;
+            border-radius: 1.2rem;
+            padding: 0.7rem 1rem;
+            margin: 0.6rem 0;
+            font-size: 0.88rem;
+            font-style: normal;
+        }
+
+        .badge-compare {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 8px 0;
+        }
+
+        .wrong {
+            background: #fff0ee;
+            border-left: 3px solid #e26d5c;
+            padding: 0.5rem 0.8rem;
+            border-radius: 12px;
+            flex: 1;
+        }
+
+        .right {
+            background: #e6f4ea;
+            border-left: 3px solid #4b8b6e;
+            padding: 0.5rem 0.8rem;
+            border-radius: 12px;
+            flex: 2;
+        }
+
+        .italic-quote {
+            font-weight: 500;
+            color: #b4622a;
+            font-style: normal;
+        }
+
+        hr {
+            margin: 0.6rem 0;
+            border: 0;
+            height: 1px;
+            background: #e9dfd1;
+        }
+
+        .footnote {
+            font-size: 0.75rem;
+            color: #8e8a83;
+            margin-top: 0.5rem;
+            text-align: right;
+        }
+
+        @media (max-width: 760px) {
+            body {
+                padding: 1rem;
+            }
+
+            .card-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>🎨 画出内心的力量 · SEL美术课堂</h1>
+        <p>社会情感学习 + 艺术表达 | 五大核心能力图文卡片</p>
+    </div>
+
+    <div class="cards-grid">
+        <div class="card">
+            <div class="card-header" style="border-bottom-color: #88b0a3;">
+                <div class="tag" style="background:#e1f0ea;">🎭 第1力</div>
+                <h2><span>🪞</span> 自我意识</h2>
+                <div class="subtitle">让孩子通过画笔，看见真实的自己</div>
+            </div>
+            <div class="card-content">
+                <div class="card-section">
+                    <div class="card-section-title">🎯 核心目标</div>
+                    <div class="card-section-content">识别情绪、接纳自我，建立稳定的自我认知。</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-title">🛠️ 落地方法</div>
+                    <div class="card-section-content">情绪主题创作、多元化自画像系列创作，引导孩子把看不见的内心世界变成看得见的画面。</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-title">📖 课堂案例 · 6-8岁《我的情绪万花筒》</div>
+                    <div class="highlight-box">
+                        ✨ <strong>暖场游戏</strong>：“情绪猜猜猜”——模仿表情动作，讨论开心/难过时身体的感觉。<br>
+                        🎨 <strong>创作引导</strong>：“如果你的开心是一种颜色、形状，它会是什么样的？把不同的情绪画在格子里，给每种情绪做专属小图案。”<br>
+                        💬 <strong>分享环节</strong>：不评判画得好坏，只问“这个红色爆炸图案代表什么情绪？”<br>
+                        🌱 <strong>SEL升华</strong>：“每一种情绪都是正常的，没有好坏之分。能看见它、说出它，就已经很棒了。”
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header" style="border-bottom-color: #e9a56d;">
+                <div class="tag" style="background:#feede0;">⚙️ 第2力</div>
+                <h2><span>🧘</span> 自我管理</h2>
+                <div class="subtitle">在创作中学会掌控情绪与行为</div>
+            </div>
+            <div class="card-content">
+                <div class="card-section">
+                    <div class="card-section-title">🎯 核心目标</div>
+                    <div class="card-section-content">培养抗挫力、专注力、情绪调节能力，学会为自己的行为负责。</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-title">🛠️ 落地方法</div>
+                    <div class="card-section-content">长线创作项目、挫折应对引导，将创作中的“意外”变成SEL培养的最佳时机。</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-title">💡 互动范本 · 画错了怎么办？</div>
+                    <div class="badge-compare">
+                        <div class="wrong">❌ 错误回应<br>“没关系，重画一张就好”“我帮你改”</div>
+                        <div class="right">✅ SEL式回应（三句话完成调节）</div>
+                    </div>
+                    <div class="dialog-bubble">
+                        <strong>1️⃣ 共情接纳：</strong>“我看到你现在特别难过、着急，花了这么久画错，换作是我也会很伤心。”<br>
+                        <strong>2️⃣ 情绪调节：</strong>“你心跳很快，手有点抖？我们先一起深呼吸3次，平复一下好吗？”<br>
+                        <strong>3️⃣ 赋能解决：</strong>“这个‘错’的地方，能不能变成惊喜？比如这个墨点变成小虫子、一朵乌云？你有什么好主意？”
+                    </div>
+                    <div class="card-section-content" style="margin-top: 6px;">✨ <strong>短短三句话，比讲10遍“你要坚强”更有用。</strong> 让孩子在艺术意外中锻炼复原力与自我调节。</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header" style="border-bottom-color: #6d8fbc;">
+                <div class="tag" style="background:#e6edf6;">🌍 第3力</div>
+                <h2><span>🤝</span> 社会意识</h2>
+                <div class="subtitle">通过画笔学会共情，看见更广阔的世界</div>
+            </div>
+            <div class="card-content">
+                <div class="card-section">
+                    <div class="card-section-title">🎯 核心目标</div>
+                    <div class="card-section-content">培养同理心，尊重多元差异，建立文化自信与社会责任感。</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-title">🛠️ 落地方法</div>
+                    <div class="card-section-content">他人视角主题创作、非遗文化与多元文化创作，引导孩子走出自我，看见他人与世界。</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-title">📖 课堂案例 · 8-10岁《我身边的“超级英雄”》</div>
+                    <div class="highlight-box">
+                        🦸 <strong>导入讨论</strong>：超级英雄不只是奥特曼，每天做饭的奶奶、保安叔叔、保洁阿姨、非遗手艺人都是英雄。<br>
+                        🎨 <strong>创作引导</strong>：“选一个身边的普通人，想一想他每天会做什么？有什么开心或辛苦的事？把他的故事画成一幅画。”<br>
+                        🗣️ <strong>分享升华</strong>：让孩子讲述为什么选他，看到了什么付出。<br>
+                        🌟 <strong>SEL升华</strong>：“每个人都有自己的故事，学会看见别人的付出、理解辛苦，就是最珍贵的同理心。”
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header" style="border-bottom-color: #c9a9cf;">
+                <div class="tag" style="background:#f9eefc;">👥 第4力</div>
+                <h2><span>🤝</span> 人际关系技能</h2>
+                <div class="subtitle">在合作创作中学会沟通与相处</div>
+            </div>
+            <div class="card-content">
+                <div class="card-section">
+                    <div class="card-section-title">🎯 核心目标</div>
+                    <div class="card-section-content">培养沟通表达、团队协作、冲突解决能力，建立健康的社交关系。</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-title">🛠️ 落地方法</div>
+                    <div class="card-section-content">集体合作创作、善意同伴互评，让孩子在真实协作中学会与人相处。</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-title">📚 案例 · 10-12岁《我们的班级故事》集体绘本</div>
+                    <div class="dialog-bubble" style="background:#f9f3e8;">
+                        📌 <strong>分组规划：</strong> 4-5人一组，每组负责绘本的一个片段，共同完成班级纪念绘本。<br>
+                        🧑‍🤝‍🧑 <strong>自主协作：</strong> 小组自主讨论分工（写故事、画分镜、勾线涂色），意见不同时每人说出想法，商量出大家都认可的方案。<br>
+                        👩‍🏫 <strong>老师角色：</strong> 不做裁判，只引导：“你说说想法，听听他的，看看有没有两全其美的办法。”<br>
+                        🖼️ <strong>成果展示：</strong> 所有小组作品合成完整绘本，每个孩子都留下痕迹——自然而然学会表达、倾听、包容与协作。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header" style="border-bottom-color: #e2ac76;">
+                <div class="tag" style="background:#f9efdf;">🧭 第5力</div>
+                <h2><span>✅</span> 负责任的决策</h2>
+                <div class="subtitle">在创作中学会为自己的选择负责</div>
+            </div>
+            <div class="card-content">
+                <div class="card-section">
+                    <div class="card-section-title">🎯 核心目标</div>
+                    <div class="card-section-content">培养理性决策能力，学会思考选择的后果，做出负责任的决定。</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-title">🛠️ 落地方法</div>
+                    <div class="card-section-content">把创作选择权完全还给孩子，引导做选择前先思考后果，为自己的决定负责。</div>
+                </div>
+                <div class="card-section">
+                    <div class="card-section-title">✨ 互动时刻 · “老师，我能用彩泥代替马克笔吗？”</div>
+                    <div class="badge-compare">
+                        <div class="wrong">❌ 错误回应<br>“不行，规定用马克笔”“彩泥太麻烦”</div>
+                        <div class="right">✅ SEL式回应 · 赋能决策</div>
+                    </div>
+                    <div class="dialog-bubble">
+                        💬 “当然可以呀。不过你可以先想一想，用彩泥和马克笔比有什么不同？需要花更多的时间吗？这节课的时间够不够完成？如果你想好了，就大胆去试吧。”
+                    </div>
+                    <div class="card-section-content" style="margin-top: 8px;">
+                        🧠 这句话引导孩子在做选择之前，先思考后果，为自己的选择负责。通过自己的思考完成创作，会获得满满的成就感与掌控感 —— <strong>“我能为自己的人生做主”是一生最宝贵的财富。</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 3.5rem; padding: 1.2rem; background: #e2d9cf40; border-radius: 48px; max-width: 800px; margin-left: auto; margin-right: auto;">
+        <p style="font-family: 'Quicksand'; font-weight: 600; color: #4c6a5e;">🎨 “把看不见的内心世界，变成看得见的画面 —— 每一个孩子都在艺术中获得成长的力量” ✨</p>
+        <p style="font-size: 0.8rem; color: #8a7f6f; margin-top: 0.5rem;">五大SEL能力 · 从画笔到内心 | 适用于美术教师、家长及教育者</p>
+    </div>
+</div>
+</body>
+</html>
